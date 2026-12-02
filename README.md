@@ -6,8 +6,15 @@ PWA for tracking multiple job mileage.
 
 - A Service Worker is a background script written in vanilla JavaScript that acts as a client-side network proxy running directly inside the user's browser.
 - Asset Caching: On first load, the Service Worker intercepts all network requests and caches the application’s static files (HTML templates, CSS files, JavaScript logic, and icons).
-- Cache-First Strategy: When the user opens the app later—even with Airplane Mode enabled—the Service Worker serves those cached assets instantly without ever hitting the network.
+- Cache-First Strategy (stale-while-revalidate): When the user opens the app later—even with Airplane Mode enabled—the Service Worker serves those cached assets instantly. When online it also refreshes the cache in the background, so changes to the app show up on the next load.
 - Offline Data Persistence: For saving trip entries offline, data is stored in the browser using IndexedDB or LocalStorage. When connection is restored, a background sync script can upload the locally queued entries to a remote server if needed.
+
+### Keeping the offline cache working
+
+- Every file `index.html` loads (scripts, stylesheet, manifest, icons) must be listed in `ASSETS_TO_CACHE` in `sw.js`. If any listed file is missing, the browser rejects the whole Service Worker install and the app will not work offline.
+- When you add, rename or remove a file in that list, bump `CACHE_NAME` in `sw.js` (e.g. `mileage-v3`) so old caches are cleaned up.
+- `icon-192.png` and `icon-512.png` are rendered from `icon.svg`.
+- Run the checks with Node.js 20 or newer from the repo root: `node --test`
 
 ## Example CSV Export
 

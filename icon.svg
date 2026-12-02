@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon source. icon-192.png and icon-512.png are rendered from this file. -->
+  <rect width="512" height="512" fill="#0070f3"/>
+  <!-- Odometer gauge, kept inside the maskable safe zone (inner 80%) -->
+  <g transform="translate(0 -40)">
+    <path d="M136 316a120 120 0 1 1 240 0" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+    <path d="M256 316l64-88" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="256" cy="316" r="22" fill="#ffffff"/>
+    <rect x="176" y="356" width="160" height="40" rx="10" fill="#ffffff"/>
+  </g>
+</svg>
