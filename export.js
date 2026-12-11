@@ -5,6 +5,14 @@ function escapeCSVField(value) {
   return `"${escaped}"`;
 }
 
+// YYYY-MM-DD in the device's local time zone (toISOString() would give the UTC day)
+function formatLocalDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 async function exportTripsToCSV() {
   try {
     const trips = await getAllTrips();
@@ -27,7 +35,7 @@ async function exportTripsToCSV() {
     const csvRows = [headers.join(',')];
 
     trips.forEach((trip) => {
-      const formattedDate = trip.date ? new Date(trip.date).toISOString().split('T')[0] : 'N/A';
+      const formattedDate = trip.date ? formatLocalDate(new Date(trip.date)) : 'N/A';
 
       const row = [
         escapeCSVField(trip.id),
@@ -35,7 +43,7 @@ async function exportTripsToCSV() {
         escapeCSVField(trip.category),
         escapeCSVField(trip.startOdometer),
         escapeCSVField(trip.endOdometer),
-        escapeCSVField(trip.calculatedMiles),
+        escapeCSVField(Number(trip.calculatedMiles).toFixed(1)),
         escapeCSVField(trip.notes || '')
       ];
 
@@ -48,7 +56,7 @@ async function exportTripsToCSV() {
 
     const downloadLink = document.createElement('a');
     downloadLink.href = url;
-    const today = new Date().toISOString().split('T')[0];
+    const today = formatLocalDate(new Date());
     downloadLink.setAttribute('download', `mileage_export_${today}.csv`);
 
     document.body.appendChild(downloadLink);
